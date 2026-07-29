@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login | Bean Brew Coffee</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins,sans-serif;
+}
+
+body{
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+background:#010103;
+}
+
+.box{
+width:380px;
+background:#13131a;
+padding:30px;
+border-radius:12px;
+text-align:center;
+}
+
+h1{
+color:#d3ad7f;
+margin-bottom:20px;
+}
+
+input{
+width:100%;
+padding:14px;
+margin:10px 0;
+background:#222;
+color:white;
+border:none;
+border-radius:8px;
+}
+
+button{
+width:100%;
+padding:14px;
+margin-top:15px;
+background:#d3ad7f;
+color:white;
+border:none;
+border-radius:8px;
+cursor:pointer;
+font-size:17px;
+}
+
+a{
+display:block;
+margin-top:15px;
+color:#d3ad7f;
+text-decoration:none;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+<h1>☕ Login</h1>
+
+<input type="email" id="email" placeholder="Email">
+
+<input type="password" id="password" placeholder="Password">
+
+<button onclick="login()">Login</button>
+
+<a href="signup.html">Create New Account</a>
+
+</div>
+
+<script>
+
+function login(){
+
+let email=document.getElementById("email").value;
+let password=document.getElementById("password").value;
+
+let user=JSON.parse(localStorage.getItem("user"));
+
+if(!user){
+
+alert("Please create an account first.");
+
+return;
+
+}
+
+if(email===user.email && password===user.password){
+
+localStorage.setItem("loggedIn","true");
+
+window.location.href="index.html";
+
+}
+else{
+
+alert("Invalid Email or Password");
+
+}
+
+}
+
+</script>
+
+</body>
+</html>

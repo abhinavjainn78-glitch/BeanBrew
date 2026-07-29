@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bean Brew Invoice</title>
+
+<style>
+
+body{
+    font-family:Arial,sans-serif;
+    background:#f5f5f5;
+    margin:0;
+    padding:40px;
+}
+
+.invoice{
+    max-width:700px;
+    margin:auto;
+    background:#fff;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 0 15px rgba(0,0,0,.2);
+}
+
+h1{
+    text-align:center;
+    color:#6F4E37;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+}
+
+table th,
+table td{
+    border:1px solid #ddd;
+    padding:12px;
+    text-align:left;
+}
+
+table th{
+    background:#6F4E37;
+    color:white;
+}
+
+.total{
+    text-align:right;
+    margin-top:20px;
+    font-size:22px;
+    font-weight:bold;
+}
+
+button{
+    margin-top:30px;
+    padding:12px 25px;
+    background:#6F4E37;
+    color:white;
+    border:none;
+    cursor:pointer;
+    border-radius:5px;
+    font-size:16px;
+}
+
+button:hover{
+    background:#4d3324;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="invoice">
+
+<h1>☕ Bean Brew Coffee</h1>
+
+<p><strong>Invoice</strong></p>
+
+<p id="date"></p>
+
+<table>
+
+<thead>
+
+<tr>
+<th>Item</th>
+<th>Qty</th>
+<th>Price</th>
+</tr>
+
+</thead>
+
+<tbody id="items">
+
+</tbody>
+
+</table>
+
+<div class="total">
+
+Total :
+<span id="total"></span>
+
+</div>
+
+<button onclick="window.print()">
+
+Print Invoice
+
+</button>
+
+</div>
+
+<script>
+
+let cart=JSON.parse(localStorage.getItem("cart"))||[];
+
+let html="";
+
+let total=0;
+
+cart.forEach(item=>{
+
+total+=item.price*item.quantity;
+
+html+=`
+<tr>
+
+<td>${item.name}</td>
+
+<td>${item.quantity}</td>
+
+<td>$${(item.price*item.quantity).toFixed(2)}</td>
+
+</tr>
+`;
+
+});
+
+document.getElementById("items").innerHTML=html;
+
+document.getElementById("total").innerHTML="$"+total.toFixed(2);
+
+document.getElementById("date").innerHTML=
+"Date : "+new Date().toLocaleString();
+
+</script>
+
+</body>
+</html>

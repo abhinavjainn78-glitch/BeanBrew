@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | Bean Brew Coffee</title>
+
+    <link rel="stylesheet" href="checkout.css">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+
+<header>
+
+    <h1>☕ Bean Brew Coffee</h1>
+
+</header>
+
+<section class="checkout">
+
+    <div class="customer">
+
+        <h2>Customer Details</h2>
+
+        <input type="text" placeholder="Full Name" required>
+
+        <input type="tel" placeholder="Phone Number" required>
+
+        <input type="email" placeholder="Email Address" required>
+
+        <textarea placeholder="Full Address"></textarea>
+
+        <input type="text" placeholder="City">
+
+        <input type="text" placeholder="Pincode">
+
+    </div>
+
+    <div class="payment">
+
+        <h2>Payment Method</h2>
+
+        <select id="payment">
+
+            <option value="">Select Payment</option>
+
+            <option value="phonepe">PhonePe</option>
+
+            <option value="gpay">Google Pay</option>
+
+            <option value="paytm">Paytm</option>
+
+            <option value="card">Debit / Credit Card</option>
+
+            <option value="cod">Cash On Delivery</option>
+
+        </select>
+
+        <div id="payment-box">
+
+        </div>
+
+    </div>
+
+    <div class="summary">
+
+        <h2>Order Summary</h2>
+
+        <div id="order-items">
+
+        </div>
+         <div class="coupon">
+
+    <input type="text" id="coupon" placeholder="Enter Coupon Code">
+
+    <button id="apply-coupon">Apply</button>
+
+</div>
+        <h3>Total : <span id="order-total">$0.00</span></h3>
+
+        <button id="place-order">Place Order</button>
+
+    </div>
+
+</section>
+
+<script src="checkout.js"></script>
+
+</body>
+</html>

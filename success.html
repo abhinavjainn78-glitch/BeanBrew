@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Order Success | Bean Brew Coffee</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins,sans-serif;
+}
+
+body{
+background:#010103;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+color:white;
+}
+
+.box{
+width:500px;
+background:#13131a;
+padding:40px;
+border-radius:15px;
+text-align:center;
+box-shadow:0 0 20px rgba(0,0,0,.5);
+}
+
+.box i{
+font-size:90px;
+color:#00d26a;
+margin-bottom:20px;
+}
+
+.box h1{
+font-size:40px;
+margin-bottom:15px;
+}
+
+.box p{
+font-size:18px;
+color:#ccc;
+margin-bottom:10px;
+}
+
+.order{
+font-size:22px;
+color:#d3ad7f;
+font-weight:bold;
+margin:20px 0;
+}
+
+.btn{
+display:inline-block;
+margin-top:20px;
+padding:15px 35px;
+background:#d3ad7f;
+color:white;
+text-decoration:none;
+border-radius:8px;
+font-size:18px;
+}
+
+.btn:hover{
+background:#b88a58;
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="box">
+
+<i class="fas fa-circle-check"></i>
+
+<h1>Order Placed!</h1>
+
+<p>Thank you for ordering from</p>
+
+<h2>☕ Bean Brew Coffee</h2>
+
+<div class="order">
+Order ID :
+<span id="order-id"></span>
+</div>
+
+<p>Your order has been received successfully.</p>
+
+<a href="index.html" class="btn">
+Continue Shopping
+</a>
+ <a href="invoice.html" class="btn" style="margin-left:10px;">
+View Invoice
+</a>
+</div>
+
+<script>
+
+let id = "BB" + Math.floor(Math.random()*900000+100000);
+
+document.getElementById("order-id").innerText=id;
+
+</script>
+
+</body>
+</html>
